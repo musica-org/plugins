@@ -1,0 +1,17 @@
+{
+    "id": "cover-finder",
+    "name": "Cover Finder",
+    "author": "Musica",
+    "description": "Finds missing album covers on MusicBrainz and the Cover Art Archive. Sends them the album's title and artist.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/cover-finder",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/cover-finder-v1.0.0/cover-finder.zip",
+    "sha256": "eb5a1e1d0516f3e7530c6d4341605a31ef5bab3497835ef16d888021c8e86379",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": [
+        "network",
+        "library"
+    ]
+}

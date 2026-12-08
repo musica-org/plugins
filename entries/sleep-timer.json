@@ -1,0 +1,14 @@
+{
+    "id": "sleep-timer",
+    "name": "Sleep Timer",
+    "author": "Musica",
+    "description": "Pauses the music after a while. Set the time in the settings; start, extend or cancel it in its panel.",
+    "version": "2.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/sleep-timer",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/sleep-timer-v2.0.0/sleep-timer.zip",
+    "sha256": "48ba81a4f610d92c9fa85e04c9978bf968400a98cdfc9206728042bb08fda21d",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": []
+}

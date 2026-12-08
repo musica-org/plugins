@@ -1,0 +1,16 @@
+{
+    "id": "lyrics",
+    "name": "Lyrics",
+    "author": "Musica",
+    "description": "The playing song's lyrics in a panel, from LRCLIB (lrclib.net), following the song when they are synced.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/lyrics",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/lyrics-v1.0.0/lyrics.zip",
+    "sha256": "cfcbf716020352ce22bd2374e1b7045fc8a8498e55f70fd6d5367be1fddd9e65",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": [
+        "network"
+    ]
+}

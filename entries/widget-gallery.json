@@ -1,0 +1,14 @@
+{
+    "id": "widget-gallery",
+    "name": "Widget Gallery",
+    "author": "Musica",
+    "description": "An example for plugin authors: every kind of widget, in its settings and in a panel. Changes are logged.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/widget-gallery",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/widget-gallery-v1.0.0/widget-gallery.zip",
+    "sha256": "f73443ef453e104a1e5fe9c96b31031abac1b3a35828b6b4009566173715a72b",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": []
+}

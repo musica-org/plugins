@@ -1,0 +1,16 @@
+{
+    "id": "bass-boost",
+    "name": "Bass Boost",
+    "author": "Musica",
+    "description": "Lifts the low end with a shelf filter. Set how much and where in the settings.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/bass-boost",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/bass-boost-v1.0.0/bass-boost.zip",
+    "sha256": "9c16ac0372eab1271984ce2b874f248b845e68e70db2ef53cf05c4196af8fdee",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": [
+        "audio"
+    ]
+}

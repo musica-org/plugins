@@ -1,0 +1,16 @@
+{
+    "id": "listenbrainz",
+    "name": "ListenBrainz",
+    "author": "Musica",
+    "description": "Sends what you listen to to ListenBrainz (listenbrainz.org). Needs your user token, in the settings.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/official-plugins/tree/main/listenbrainz",
+    "download": "https://github.com/musica-org/official-plugins/releases/download/listenbrainz-v1.0.0/listenbrainz.zip",
+    "sha256": "1d09e45e569e4acfb378e94de399f3720ffdd8c06c716b157e90c62c6857dc3a",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": [
+        "network"
+    ]
+}
