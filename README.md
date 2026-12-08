@@ -7,29 +7,35 @@ inside Musica is coming. Until then, each entry's `homepage` says how to
 install it by hand.
 
 ## How it works
-- Each plugin lives in its author's own repository and is published there as
-  a release `.zip`.
-- This repository lists them: one file per plugin in `entries/`, saying what
-  it is and where its zip is, with the zip's sha256. The checksum pins the
-  exact zip that was reviewed: if the zip changes, the entry no longer
-  matches and it isn't offered.
-- On every change, CI checks the entries (`tools/check.py`) and publishes
-  them as one `index.json` on GitHub Pages:
+- Community plugins live here: each in `plugins/<id>/`, the plugin's folder
+  as it's dropped into Musica, with its entry in `entries/<id>.json` saying
+  what it is (name, license, permissions, …). What's reviewed is what's
+  here, and every change to it is a pull request.
+- On every change, CI checks the entries (`tools/check.py`), packs each
+  plugin's folder as a zip (the same files always make the same zip) and
+  publishes them with one `index.json` on GitHub Pages:
   `https://musica-org.github.io/plugins/index.json`. That's what Musica reads.
   It's fetched only when you open the browse page, never in the background.
+- A plugin can also stay in its own repository, published there as a release
+  `.zip`: then its entry says where the zip is and gives its sha256, which
+  pins the exact zip that was reviewed. Musica's own plugins are listed this
+  way, from [musica-org/official-plugins](https://github.com/musica-org/official-plugins).
 
 ## Adding your plugin
-1. Publish the plugin as a `.zip` in a release of your repository (see
-   [The zip](#the-zip)).
-2. Fork this repository and add `entries/<id>.json` (see
-   [The entry](#the-entry)).
+The easy way: [Musica Plugin Publisher](https://github.com/musica-org/plugin-publisher)
+checks your plugin and opens the pull request for you. By hand:
+
+1. Fork this repository and copy your plugin's folder to `plugins/<id>/`
+   (see [The plugin's folder](#the-plugins-folder)).
+2. Add `entries/<id>.json` (see [The entry](#the-entry)), without
+   `download` and `sha256`: they're filled in when it's published.
 3. Check it: `python3 tools/check.py entries/<id>.json` (Python 3.9+,
    nothing to install).
 4. Open a pull request. CI runs the same check; then someone reviews it.
 
-**Updating** is the same: publish a new release, then a pull request
-changing `version`, `download` and `sha256`. **Removing** your plugin: a pull
-request deleting its entry, or open an issue.
+**Updating** is the same: a pull request changing the files in
+`plugins/<id>/` and `version` in the entry. **Removing** your plugin: a pull
+request deleting its folder and entry, or open an issue.
 
 ## The entry
 ```json
@@ -40,9 +46,7 @@ request deleting its entry, or open an issue.
     "description": "What it does, in a sentence or two.",
     "version": "1.0.0",
     "license": "MIT",
-    "homepage": "https://github.com/you/my-plugin",
-    "download": "https://github.com/you/my-plugin/releases/download/v1.0.0/my-plugin.zip",
-    "sha256": "…",
+    "homepage": "https://github.com/musica-org/plugins/tree/master/plugins/my-plugin",
     "musica": "0.3.0",
     "api": 1,
     "permissions": ["network"]
@@ -57,25 +61,29 @@ request deleting its entry, or open an issue.
 | `description` | yes | Up to 300 characters. |
 | `version` | yes | Like `1.2.0`. |
 | `license` | yes | An [SPDX id](https://spdx.org/licenses/): `MIT`, `GPL-3.0-or-later`, `CC-BY-4.0`, … |
-| `homepage` | yes | Where people read about it and report problems. |
-| `download` | yes | The release `.zip` (`https://`, up to 5 MB). |
-| `sha256` | yes | The zip's checksum: `sha256sum my-plugin.zip`. |
+| `homepage` | yes | Where people read about it and report problems: its folder here, or its own repository. |
+| `download` | only if it's not here | Its release `.zip` (`https://`, up to 5 MB). Left out when its files are in `plugins/<id>/`. |
+| `sha256` | only if it's not here | That zip's checksum: `sha256sum my-plugin.zip`. |
 | `musica` | yes | The oldest Musica version it works with. |
 | `api` | yes | The plugin API it's written for, as in its `plugin.json`. |
 | `permissions` | yes | What it may do, as in its `plugin.json`: any of `network`, `library`, `audio`; `[]` for none. |
 | `screenshot` | no | An `https://` link to a picture of it. |
 
-## The zip
-The zip holds the plugin's folder, as it's dropped into Musica, named after
-the id:
+## The plugin's folder
+`plugins/<id>/` is the plugin's folder as it's dropped into Musica:
 
 ```
-my-plugin.zip
+plugins/
   my-plugin/
     plugin.json
     main.lua
+    icon.png      (optional)
     …
 ```
+
+No hidden files (`.git`, `.DS_Store`, …), no links, up to 20 MB, and up to
+5 MB once zipped. A plugin kept in its own repository is a release zip
+holding that same folder (`my-plugin.zip` → `my-plugin/plugin.json`, …).
 
 Its `plugin.json` must say the same `id`, `version`, `api` and
 `permissions` as the entry: people decide whether to install a plugin by
