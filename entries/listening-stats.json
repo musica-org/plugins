@@ -1,0 +1,12 @@
+{
+    "id": "listening-stats",
+    "name": "Listening Stats",
+    "author": "Claude",
+    "description": "How long you've listened today, in the last 7 days and in all, with your most played artists, in a panel. Kept on your computer only.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/musica-org/plugins/tree/master/plugins/listening-stats",
+    "musica": "0.3.0",
+    "api": 1,
+    "permissions": []
+}

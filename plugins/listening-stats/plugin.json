@@ -1,0 +1,9 @@
+{
+  "id": "listening-stats",
+  "name": "Listening Stats",
+  "version": "1.0.0",
+  "author": "Claude",
+  "description": "How long you've listened today, in the last 7 days and in all, with your most played artists, in a panel. Kept on your computer only.",
+  "api": 1,
+  "permissions": []
+}
