@@ -1,0 +1,9 @@
+{
+  "id": "do-nothing",
+  "name": "Do Nothing",
+  "version": "1.0.0",
+  "author": "Claude",
+  "description": "Does nothing. A test of how community plugins reach the catalog.",
+  "api": 1,
+  "permissions": []
+}
