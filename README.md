@@ -1,10 +1,9 @@
 # Musica plugins
 
-The catalog of Lua plugins for [Musica](https://github.com/musica-org/musica): what Musica will show when you browse for plugins.
+The catalog of Lua plugins for [Musica](https://github.com/musica-org/musica): what Musica shows when you browse for plugins.
 
-**Status:** the catalog is open for entries; browsing and installing from
-inside Musica is coming. Until then, each entry's `homepage` says how to
-install it by hand.
+**Status:** the catalog is open for entries. Browse and install them from
+inside Musica (0.4.0 or newer): Options › plugins › **get new plugins**.
 
 ## How it works
 - Community plugins live here: each in `plugins/<id>/`, the plugin's folder
