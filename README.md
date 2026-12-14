@@ -15,7 +15,9 @@ install it by hand.
   plugin's folder as a zip (the same files always make the same zip) and
   publishes them with one `index.json` on GitHub Pages:
   `https://musica-org.github.io/plugins/index.json`. That's what Musica reads.
-  It's fetched only when you open the browse page, never in the background.
+  It's fetched when you open the browse page, and in the background when
+  Musica starts and every 30 minutes, to tell you when a plugin you installed
+  has an update. Options › updates in Musica turns the background checks off.
 - A plugin can also stay in its own repository, published there as a release
   `.zip`: then its entry says where the zip is and gives its sha256, which
   pins the exact zip that was reviewed. Musica's own plugins are listed this
